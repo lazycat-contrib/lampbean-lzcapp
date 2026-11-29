@@ -1,0 +1,19 @@
+params:
+  - id: admin_username
+    type: string
+    name: Initial administrator username
+    description: Enter both account fields to initialize an empty library, or leave both blank to use the setup page.
+    optional: true
+  - id: admin_password
+    type: secret
+    name: Initial administrator password
+    description: Use 8–1024 UTF-8 bytes. These settings only apply when creating the first account.
+    optional: true
+locales:
+  zh:
+    admin_username:
+      name: 初始管理员用户名
+      description: 同时填写两个账号字段即可初始化空书库。两项均留空，首次打开书库时将进入设置向导。
+    admin_password:
+      name: 初始管理员密码
+      description: 长度为 8 至 1024 个 UTF-8 字节。仅在创建首个账号时使用。

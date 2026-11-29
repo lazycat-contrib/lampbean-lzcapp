@@ -1,0 +1,35 @@
+# Lampbean for LazyCat
+
+[简体中文](README.md)
+
+Keep your ebooks on your LazyCat server and read them in a browser, on a phone or on your desktop. Lampbean includes a bookshelf with interchangeable finishes, folders, categories, bookmarks, highlights and notes. Each account has its own books and reading positions. [Upstream project](https://github.com/ca-x/Lampbean)
+
+![Lampbean bookshelf in a desktop browser](screenshots/desktop-shelf.png)
+
+## Install and sign in
+
+Download `community.lazycat.app.lampbean-v<version>.lpk` from [GitHub Releases](https://github.com/lazycat-contrib/lampbean-lzcapp/releases/latest) and open it with your LazyCat client. The package runs on x86-64 servers with LazyCat OS 1.6.0 or later and includes the complete server image.
+
+1. Set the initial administrator username and password together at deployment, or leave both blank and create the administrator in the first-run wizard from your LazyCat launcher. A password must contain 8–1024 UTF-8 bytes.
+2. An initialized library opens its sign-in page. Deployment credentials apply only when creating the first account. Administrators can create members or issue single-use invitations from Administration.
+3. Select **Import** on the bookshelf to choose ebooks from your computer or LazyCat Drive. The notebook links each annotation to its source and can export notes to a file.
+
+## Read across devices
+
+Phones use bottom navigation. Tablets show a library sidebar. To connect a Lampbean desktop or mobile app, first sign in to the LazyCat client on that device to join the server's virtual network. Copy the HTTPS application address from the launcher, enter it under **Settings → Library connection**, then sign in with your Lampbean account. The native clients also support standalone local libraries. [Download the clients](https://github.com/ca-x/Lampbean/releases/latest)
+
+![The same book open in a phone and tablet browser](screenshots/mobile-reader.png)
+
+## Data and access
+
+The SQLite database, source books, parsed content, custom fonts and annotations live under `/lzcapp/var`, mounted as `/data` for UID/GID `10001:10001`. Stop the app and back up this entire directory to move your library.
+
+The first account and invitation registration require a LazyCat gateway session. Native apps use Lampbean authentication to access books. The LazyCat Drive picker operates with the signed-in LazyCat user's permissions. Readers can also import files directly from their own device.
+
+## Build and publish
+
+With LazyCat CLI 2.x, Docker and Buildx installed, create the `dist` directory and run `lzc-cli project release -o dist/lampbean.lpk`. The [runtime Dockerfile](runtime/Dockerfile) pins the upstream image digest.
+
+Pushing a `v<version>` tag builds a linux/amd64 LPK v2 and publishes a versioned asset to GitHub Releases. The workflow sends the verified Release URL and SHA-256 to the MiaoMiao community store and submits the same package with desktop and mobile screenshots to the official LazyCat store for review.
+
+Set organization or repository Actions Secrets `LZC_API_TOKEN`, `APPSTORE_URL` and `APPSTORE_TOKEN`. Grouped community catalogs can also use `PRIVATE_STORE_GROUP_CODES`. [Release workflow](.github/workflows/lazycat.yml)

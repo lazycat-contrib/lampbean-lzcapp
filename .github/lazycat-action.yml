@@ -1,0 +1,54 @@
+version: 1
+project:
+  root: .
+  package_file: package.yml
+  build_config: lzc-build.yml
+  output: dist/lampbean.lpk
+  target_arch: amd64
+update:
+  strategy: publish
+  allow_downgrade: false
+  version_source:
+    type: git
+build:
+  toolchains:
+    - kind: docker
+  run_buildscript: false
+release:
+  github_repository: ca-x/Lampbean
+  store_changelog_format: plain
+stores:
+  private:
+    enabled: true
+    skip_if_version_exists: true
+    name: 灯豆阅读
+    summary: 在自己的微服上整理电子书、阅读和同步笔记。
+  official:
+    enabled: true
+    create_if_missing: true
+    skip_if_version_exists: true
+    changelog_locales: [zh, en]
+    retry:
+      enabled: true
+      max_attempts: 6
+      max_upload_timeout: 600s
+    application:
+      language: zh
+      name: 灯豆阅读
+      brief: 把电子书放在自己的微服上，用手机、平板和电脑接着读。
+      description: |
+        将 EPUB、TXT、PDF 等电子书从本机或懒猫网盘导入书架，在文件夹和分类中整理藏书。阅读时可切换字体、纸色与间距，点章节目录定位，或把选中的文字记入笔记。
+        书库支持多个独立账号。管理员可发放一次性邀请码，读者在不同设备登录后可同步进度、书签和批注，也可为离线阅读保存书籍。
+      keywords: 电子书,阅读,书架,笔记,EPUB,PDF,离线阅读
+      source: https://github.com/ca-x/Lampbean
+      source_author: ca-x
+      support_pc: true
+      support_mobile: true
+      screenshot_pc_files:
+        - screenshots/desktop-shelf.png
+        - screenshots/desktop-contents.png
+        - screenshots/desktop-reader.png
+      screenshot_mobile_files:
+        - screenshots/mobile-shelf.png
+        - screenshots/mobile-reader.png
+        - screenshots/mobile-contents.png

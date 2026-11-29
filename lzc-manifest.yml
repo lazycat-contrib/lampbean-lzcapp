@@ -1,0 +1,87 @@
+application:
+  subdomain: lampbean
+  background_task: true
+  upstreams:
+    - location: /
+      backend: http://lampbean:8080/
+  # Native clients use their Lampbean credentials for the API and reader handoff.
+  # The launcher, account registration and file bridge require a LazyCat session.
+  public_path:
+    - /api/v1/
+    - "!/api/v1/auth/register"
+    - /bridge/
+    - /reader
+    - /import
+    - /transfer
+    - /assets/
+    - /logo.png
+    - /offline-shell.json
+    - /sw.js
+    - /opds
+    - /kosync/
+  injects:
+    - id: lampbean-file-picker
+      on: browser
+      auth_required: true
+      when: ["/*"]
+      do:
+        - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+          params:
+            fileBridgeRoot: /__lazycat_file_bridge
+    - id: lampbean-file-bridge
+      on: request
+      auth_required: true
+      when: ["/__lazycat_file_bridge/*"]
+      do: |
+        const prefix = "/__lazycat_file_bridge/";
+        const path = ctx.request.path;
+        const domain = "{{ .S.AppDomain }}";
+        const box = /^lampbean\.([a-z0-9-]+\.heiyu\.space)$/i.exec(domain);
+        const origin = ctx.headers.get("Origin");
+        const site = ctx.headers.get("Sec-Fetch-Site");
+        if (!ctx.safe_uid || !box || (site !== "same-origin" && origin !== "https://" + domain)) {
+          ctx.response.send(403, "Open the file picker from Lampbean.");
+          return;
+        }
+        if (!["GET", "HEAD", "PUT"].includes(ctx.request.method)) {
+          ctx.response.send(405, "Unsupported file operation.");
+          return;
+        }
+        const invalidSegment = segment => {
+          for (let depth = 0; depth < 4; depth++) {
+            const decoded = segment.replace(/%(25|2e|2f|5c|00)/gi,
+              (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+            if (decoded === segment) return segment === "." || segment === ".." || /[\/\\\0]/.test(segment);
+            segment = decoded;
+          }
+          return true;
+        };
+        if (!path.startsWith(prefix) || path.slice(prefix.length).split("/").some(invalidSegment)) {
+          ctx.response.send(400, "Invalid file path.");
+          return;
+        }
+        const cookies = String(ctx.headers.get("Cookie") || "").split(";")
+          .map(part => part.trim()).filter(part => part && !part.startsWith("lampbean_session="));
+        ctx.headers.del("Cookie");
+        if (cookies.length) ctx.headers.set("Cookie", cookies.join("; "));
+        ctx.headers.del("Authorization");
+        ctx.headers.del("Origin");
+        ctx.headers.del("Referer");
+        ctx.proxy.to("https://file." + box[1], {
+          path: "/files/home/" + path.slice(prefix.length),
+          query: "", use_target_host: true, timeout_ms: 120000, on_fail: "error"
+        });
+services:
+  lampbean:
+    image: embed:lampbean
+    run_as: "10001:10001"
+    binds:
+      - /lzcapp/var:/data
+    environment:
+      - LAMPBEAN_DATA_DIR=/data
+      - "LAMPBEAN_ADMIN_USERNAME={{ .U.admin_username | default `` | quote | trimPrefix (printf `%c` 34) | trimSuffix (printf `%c` 34) }}"
+      - "LAMPBEAN_ADMIN_PASSWORD={{ .U.admin_password | default `` | quote | trimPrefix (printf `%c` 34) | trimSuffix (printf `%c` 34) }}"
+usage: |
+  打开灯豆阅读创建首个管理员，或使用部署时填写的账号登录。管理员可以在「管理」中添加成员、创建一次性邀请码。
+  在书架点「导入」从本机或懒猫网盘选择书籍。桌面和移动客户端可在「设置 → 书库连接」填写本应用的 HTTPS 地址，使用书库账号登录。
+  书库保存在微服应用数据中，包含 SQLite 数据库、书籍原文件和个人阅读记录。备份时请保留整个应用数据目录。

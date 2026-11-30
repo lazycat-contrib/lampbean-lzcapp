@@ -16,6 +16,10 @@ Download `community.lazycat.app.lampbean-v<version>.lpk` from [GitHub Releases](
 2. An initialized library opens its sign-in page. Deployment credentials apply only when creating the first account. Administrators can create members or issue single-use invitations from Administration.
 3. Select **Import** on the bookshelf to choose ebooks from your computer or LazyCat Drive. Select the same file to resume an interrupted large upload. The notebook links annotations to their source and can export an illustrated quotation as a PNG.
 
+## Connect an MCP client
+
+Open **MCP access tokens** in the account menu. Set the client’s URL to your library’s HTTPS origin followed by `/mcp` and supply the token in its Bearer header. Lampbean authenticates each request and reads the issuing account’s library, notes and statistics. [Configuration example](https://github.com/ca-x/Lampbean/blob/v0.6.0/docs/mcp.md#connect-an-mcp-client)
+
 ## Connect a cloud shelf
 
 Enable a provider in Settings → Plugins and add a WebDAV, S3 or other storage connection. Choose a book on the remote shelf and a destination folder in your account. You can download it again, see when the local copy is trashed or restored, and clear the download history independently.

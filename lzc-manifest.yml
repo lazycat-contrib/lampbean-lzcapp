@@ -19,6 +19,7 @@ application:
     - /logo.png
     - /offline-shell.json
     - /sw.js
+    - /mcp
     - /opds
     - /kosync/
   injects:

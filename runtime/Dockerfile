@@ -1,1 +1,1 @@
-FROM ghcr.io/ca-x/lampbean:0.4.1@sha256:08da04e447cee9310e4112c9a37c7587f224c79f9a888a7757304846ff4623b0
+FROM ghcr.io/ca-x/lampbean:0.5.0@sha256:cae47647249256dfac601f369f911c6abfdff385bbfba58153c5eb0565a00494

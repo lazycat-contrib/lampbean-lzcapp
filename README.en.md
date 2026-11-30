@@ -16,6 +16,10 @@ Download `community.lazycat.app.lampbean-v<version>.lpk` from [GitHub Releases](
 2. An initialized library opens its sign-in page. Deployment credentials apply only when creating the first account. Administrators can create members or issue single-use invitations from Administration.
 3. Select **Import** on the bookshelf to choose ebooks from your computer or LazyCat Drive. Select the same file to resume an interrupted large upload. The notebook links annotations to their source and can export an illustrated quotation as a PNG.
 
+## Connect a cloud shelf
+
+Enable a provider in Settings → Plugins and add a WebDAV, S3 or other storage connection. Choose a book on the remote shelf and a destination folder in your account. You can download it again, see when the local copy is trashed or restored, and clear the download history independently.
+
 ## Read across devices
 
 Phones use bottom navigation. Tablets show a library sidebar. To connect a Lampbean desktop or mobile app, first sign in to the LazyCat client on that device to join the server's virtual network. Open **Settings → Connections** on the server and scan the library QR code from the client, or enter the HTTPS address from the launcher. Sign in with your Lampbean account. The Connections page lists your clients and lets you disconnect them individually. The native clients also support standalone local libraries. [Download the clients](https://github.com/ca-x/Lampbean/releases/latest)

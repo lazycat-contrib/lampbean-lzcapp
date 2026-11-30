@@ -24,11 +24,13 @@ Phones use bottom navigation. Tablets show a library sidebar. To connect a Lampb
 
 ## Notes and typefaces
 
-The notebook timeline groups quotations and reflections by the date they were last edited. Tap, hover over or focus a highlighted passage to read your note. Upload and preview typefaces in **Settings → Fonts** and return to the open book from font management.
+Tap an underline or its margin marker to change the color or stroke, select the original passage, add a thought, or remove the mark. The notebook list shows a color swatch above the plain quotation. The timeline groups entries by their last edit date. Upload and preview typefaces in **Settings → Fonts** and return to the open book from font management.
 
-![Notebook timeline on a phone and a tablet](screenshots/mobile-notebook.png)
+![The notebook list on a phone and a quotation card on a tablet](screenshots/mobile-notebook.png)
 
 ## Data and access
+
+In **Settings → Library**, restore a book, delete it permanently, or review the number of books and empty the trash. **Settings → About** lists the installed version, release notes, and desktop and mobile downloads.
 
 The SQLite database, source books, parsed content, custom fonts and annotations live under `/lzcapp/var`, mounted as `/data` for UID/GID `10001:10001`. Stop the app and back up this entire directory to move your library.
 

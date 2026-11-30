@@ -6,13 +6,15 @@ Keep your ebooks on your LazyCat server and read them in a browser, on a phone o
 
 ![Lampbean bookshelf in a desktop browser](screenshots/desktop-shelf.png)
 
+New libraries start with an empty shelf. The reader imported the books shown in the screenshots, including *Walden*.
+
 ## Install and sign in
 
 Download `community.lazycat.app.lampbean-v<version>.lpk` from [GitHub Releases](https://github.com/lazycat-contrib/lampbean-lzcapp/releases/latest) and open it with your LazyCat client. The package runs on x86-64 servers with LazyCat OS 1.6.0 or later and includes the complete server image.
 
 1. Set the initial administrator username and password together at deployment, or leave both blank and create the administrator in the first-run wizard from your LazyCat launcher. A password must contain 8–1024 UTF-8 bytes.
 2. An initialized library opens its sign-in page. Deployment credentials apply only when creating the first account. Administrators can create members or issue single-use invitations from Administration.
-3. Select **Import** on the bookshelf to choose ebooks from your computer or LazyCat Drive. The notebook links each annotation to its source and can export notes to a file.
+3. Select **Import** on the bookshelf to choose ebooks from your computer or LazyCat Drive. Select the same file to resume an interrupted large upload. The notebook links annotations to their source and can export an illustrated quotation as a PNG.
 
 ## Read across devices
 

@@ -12,6 +12,7 @@ application:
     - /bridge/
     - /reader
     - /settings
+    - /notes
     - /import
     - /transfer
     - /assets/

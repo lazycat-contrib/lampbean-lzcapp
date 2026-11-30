@@ -16,9 +16,15 @@ Download `community.lazycat.app.lampbean-v<version>.lpk` from [GitHub Releases](
 
 ## Read across devices
 
-Phones use bottom navigation. Tablets show a library sidebar. To connect a Lampbean desktop or mobile app, first sign in to the LazyCat client on that device to join the server's virtual network. Copy the HTTPS application address from the launcher, enter it under **Settings → Library connection**, then sign in with your Lampbean account. The native clients also support standalone local libraries. [Download the clients](https://github.com/ca-x/Lampbean/releases/latest)
+Phones use bottom navigation. Tablets show a library sidebar. To connect a Lampbean desktop or mobile app, first sign in to the LazyCat client on that device to join the server's virtual network. Open **Settings → Connections** on the server and scan the library QR code from the client, or enter the HTTPS address from the launcher. Sign in with your Lampbean account. The Connections page lists your clients and lets you disconnect them individually. The native clients also support standalone local libraries. [Download the clients](https://github.com/ca-x/Lampbean/releases/latest)
 
 ![The same book open in a phone and tablet browser](screenshots/mobile-reader.png)
+
+## Notes and typefaces
+
+The notebook timeline groups quotations and reflections by the date they were last edited. Tap, hover over or focus a highlighted passage to read your note. Upload and preview typefaces in **Settings → Fonts** and return to the open book from font management.
+
+![Notebook timeline on a phone and a tablet](screenshots/mobile-notebook.png)
 
 ## Data and access
 

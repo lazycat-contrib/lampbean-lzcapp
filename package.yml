@@ -1,5 +1,5 @@
 package: community.lazycat.app.lampbean
-version: 0.6.2
+version: 0.6.3
 name: 灯豆阅读
 description: 私人电子书架，支持导入书籍、离线阅读、批注和跨设备同步。
 min_os_version: 1.6.0

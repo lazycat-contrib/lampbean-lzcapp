@@ -1,0 +1,107 @@
+name: Recover MiaoMiao store submission
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published Lampbean version without v
+        required: true
+        type: string
+      publish:
+        description: Submit after the read-only availability check
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lampbean-lazycat-publish
+  cancel-in-progress: false
+
+jobs:
+  community:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check MiaoMiao package catalog
+        shell: bash
+        env:
+          STORE_URL: ${{ secrets.APPSTORE_URL }}
+          GROUP_CODES: ${{ secrets.PRIVATE_STORE_GROUP_CODES }}
+        run: |
+          [[ "$STORE_URL" == https://* ]] || { echo 'Expected an HTTPS store URL.'; exit 1; }
+          reply="$RUNNER_TEMP/lampbean-store-catalog.json"
+          headers=(-H 'Accept: application/json')
+          if [[ -n "$GROUP_CODES" ]]; then
+            headers+=(-H "X-Group-Codes: $GROUP_CODES")
+          fi
+          endpoint="${STORE_URL%/}/api/v1/packages/community.lazycat.app.lampbean/latest-version"
+          status=$(curl -q --proto '=https' --connect-timeout 10 --max-time 25 --silent \
+            --output "$reply" --write-out '%{http_code}' "${headers[@]}" "$endpoint") ||
+            { echo 'MiaoMiao catalog connection failed.'; exit 1; }
+          printf 'MiaoMiao catalog HTTP %s\n' "$status"
+          [[ "$status" == 200 ]]
+          jq -er 'select(.packageId == "community.lazycat.app.lampbean") |
+            .latestVersion.version | select(type == "string" and test("^[0-9]+[.][0-9]+[.][0-9]+$")) |
+            "Current MiaoMiao version " + .' "$reply"
+      - uses: actions/checkout@v7
+        if: inputs.publish
+        with:
+          persist-credentials: false
+      - name: Fetch and verify the existing public LPK
+        id: asset
+        if: inputs.publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+            { echo 'Expected an x.y.z version.'; exit 1; }
+          tag="v$VERSION"
+          name="community.lazycat.app.lampbean-$tag.lpk"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$name"
+          digest=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" |
+            jq -er --arg tag "$tag" --arg name "$name" --arg url "$url" '
+              select(.tag_name == $tag and .draft == false and .prerelease == false) |
+              [.assets[] | select(.name == $name and .browser_download_url == $url and
+                .state == "uploaded" and .size > 0)] |
+              select(length == 1) | .[0].digest |
+              select(type == "string" and test("^sha256:[a-f0-9]{64}$"))')
+          sha256=${digest#sha256:}
+          mkdir -p dist
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir dist
+          printf '%s  %s\n' "$sha256" "dist/$name" | sha256sum --check --strict
+          printf 'path=%s\nsha256=%s\nurl=%s\n' "dist/$name" "$sha256" "$url" >> "$GITHUB_OUTPUT"
+      - name: Submit only to MiaoMiao
+        id: submission
+        if: inputs.publish
+        uses: ca-x/lazycat-github-action@53b6643f064e0d03e826117a7ec1a7845f3d517e # v1
+        env:
+          APPSTORE_URL: ${{ secrets.APPSTORE_URL }}
+          APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+          PRIVATE_STORE_GROUP_CODES: ${{ secrets.PRIVATE_STORE_GROUP_CODES }}
+        with:
+          operation: publish-private
+          config: .github/lazycat-action.yml
+          version: ${{ inputs.version }}
+          lpk-path: ${{ steps.asset.outputs.path }}
+          download-url: ${{ steps.asset.outputs.url }}
+          sha256: ${{ steps.asset.outputs.sha256 }}
+      - name: Verify MiaoMiao receipt
+        if: inputs.publish
+        shell: bash
+        env:
+          RECEIPT: ${{ steps.submission.outputs.store-results }}
+          SHA256: ${{ steps.asset.outputs.sha256 }}
+          VERSION: ${{ inputs.version }}
+          DOWNLOAD_URL: ${{ steps.asset.outputs.url }}
+        run: |
+          jq -e --arg sha "$SHA256" --arg version "$VERSION" --arg url "$DOWNLOAD_URL" '
+            select(.official == null) | .private |
+            select(.published == true or .skipReason == "version-already-online") |
+            select(.packageId == "community.lazycat.app.lampbean" and .version == $version and
+              .sha256 == $sha and .downloadUrl == $url) |
+            {published, skipped, skipReason, packageId, version, sha256, appId, versionId}
+          ' <<< "$RECEIPT"

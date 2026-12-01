@@ -22,7 +22,7 @@
 
 ## MCP 阅读助手
 
-打开「设置 → MCP」创建访问令牌。将书库 HTTPS 地址后的 `/mcp` 路径填入 MCP 客户端，并通过 Bearer 请求头提供令牌。该入口由灯豆校验当前账号的专用令牌，客户端可搜索其藏书、查看笔记和阅读统计。 [配置示例](https://github.com/ca-x/Lampbean/blob/v0.6.1/docs/mcp.md)
+打开「设置 → MCP」创建访问令牌。将书库 HTTPS 地址后的 `/mcp` 路径填入 MCP 客户端，并通过 Bearer 请求头提供令牌。该入口由灯豆校验当前账号的专用令牌，客户端可搜索其藏书、查看笔记和阅读统计。 [配置示例](https://github.com/ca-x/Lampbean/blob/v0.6.2/docs/mcp.md)
 
 ## 手机、平板和桌面
 

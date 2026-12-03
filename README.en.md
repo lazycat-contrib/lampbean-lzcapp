@@ -18,7 +18,7 @@ Download `community.lazycat.app.lampbean-v<version>.lpk` from [GitHub Releases](
 
 ## Connect an MCP client
 
-Open **Settings → MCP** to create an access token. Set the client’s URL to your library’s HTTPS origin followed by `/mcp` and supply the token in its Bearer header. Lampbean authenticates each request and reads the issuing account’s library, notes and statistics. [Configuration example](https://github.com/ca-x/Lampbean/blob/v0.6.6/docs/mcp.md#connect-an-mcp-client)
+Open **Settings → MCP** to create an access token. Set the client’s URL to your library’s HTTPS origin followed by `/mcp` and supply the token in its Bearer header. Lampbean authenticates each request and reads the issuing account’s library, notes and statistics. [Configuration example](https://github.com/ca-x/Lampbean/blob/v0.7.1/docs/mcp.md#connect-an-mcp-client)
 
 ## Connect a cloud shelf
 

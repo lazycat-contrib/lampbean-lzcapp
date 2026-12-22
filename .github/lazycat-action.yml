@@ -26,6 +26,7 @@ stores:
     summary: 在自己的微服上整理电子书、阅读和同步笔记。
   official:
     enabled: true
+    continue_if_newer_version: true
     create_if_missing: true
     skip_if_version_exists: true
     changelog_locales: [zh, en]

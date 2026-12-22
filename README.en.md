@@ -50,6 +50,8 @@ With LazyCat CLI 2.x, Docker and Buildx installed, create the `dist` directory a
 
 GitHub Actions checks `ghcr.io/ca-x/lampbean` for stable `X.Y.Z` releases every six hours. Run it manually on `main` for an immediate check; select `dry_run` for a preview. An update keeps `package.yml` and the target-platform digest in `runtime/Dockerfile` in sync while preserving offline installation. A manual tag must match the package and embedded image versions on that commit.
 
+If an official review is pending, the workflow proceeds only when the stable image version is strictly newer. It checks the verified LPK version again before uploading to avoid duplicate submissions.
+
 The workflow builds a linux/amd64 LPK v2 and publishes a versioned asset to GitHub Releases. The workflow sends the verified Release URL and SHA-256 to the MiaoMiao community store and submits the same package with desktop and mobile screenshots to the official LazyCat store for review.
 
 Set organization or repository Actions Secrets `LZC_API_TOKEN`, `APPSTORE_URL` and `APPSTORE_TOKEN`. Grouped community catalogs can also use `PRIVATE_STORE_GROUP_CODES`. [Release workflow](.github/workflows/lazycat.yml)

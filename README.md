@@ -50,6 +50,8 @@
 
 GitHub Actions 每 6 小时检查一次 `ghcr.io/ca-x/lampbean` 的稳定版 `X.Y.Z`，也可在 `main` 上手动运行，勾选 `dry_run` 可只检查。发现新版后，工作流同步 `package.yml` 与 `runtime/Dockerfile` 的镜像版本和目标平台摘要，保留离线内嵌安装。不要在旧提交上直接打新标签：手动标签必须与包和镜像版本一致。
 
+如果官方商店有待审版本，工作流只在镜像版本严格高于待审版本时继续。官方上传前会用实际安装包版本再核对一次。同版本不重复提审。
+
 工作流会构建 linux/amd64 的 LPK v2，将版本化文件发布至 GitHub Release，再把同一份安装包发布到喵喵商店并提交懒猫官方商店审核。喵喵商店使用 Release 附件的下载地址及 SHA-256，官方商店接收安装包和真实截图。
 
 工作流使用组织或仓库 Actions Secrets `LZC_API_TOKEN`、`APPSTORE_URL` 和 `APPSTORE_TOKEN`。使用分组社区商店时还可设置 `PRIVATE_STORE_GROUP_CODES`。[发布工作流](.github/workflows/lazycat.yml)

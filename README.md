@@ -1,4 +1,4 @@
-# 灯豆阅读 · 懒猫微服
+<h1><img src="icon.png" width="72" height="72" align="absmiddle" alt=""> 灯豆阅读 · 懒猫微服</h1>
 
 [English](README.en.md)
 
@@ -6,7 +6,7 @@
 
 ![桌面浏览器的灯豆阅读书架](screenshots/desktop-shelf.png)
 
-新书库从空书架开始。截图中的《瓦尔登湖》等书籍由读者自行导入。
+新书库从空书架开始。截图中的《潮间带手记》等三本示例书籍均为手动导入。
 
 ## 安装与首次登录
 

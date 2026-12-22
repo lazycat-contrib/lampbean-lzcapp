@@ -1,4 +1,4 @@
-# Lampbean for LazyCat
+<h1><img src="icon.png" width="72" height="72" align="absmiddle" alt=""> Lampbean for LazyCat</h1>
 
 [简体中文](README.md)
 
@@ -6,7 +6,7 @@ Keep your ebooks on your LazyCat server and read them in a browser, on a phone o
 
 ![Lampbean bookshelf in a desktop browser](screenshots/desktop-shelf.png)
 
-New libraries start with an empty shelf. The reader imported the books shown in the screenshots, including *Walden*.
+New libraries start with an empty shelf. The three books in the screenshots, including *On Keeping Field Notes*, were imported manually.
 
 ## Install and sign in
 

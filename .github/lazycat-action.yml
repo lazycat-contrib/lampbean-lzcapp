@@ -10,6 +10,7 @@ update:
   allow_downgrade: false
   version_source:
     type: git
+    embedded_image: lampbean
 build:
   toolchains:
     - kind: docker

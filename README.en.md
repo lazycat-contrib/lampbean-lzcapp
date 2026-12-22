@@ -18,7 +18,7 @@ Download `community.lazycat.app.lampbean-v<version>.lpk` from [GitHub Releases](
 
 ## Connect an MCP client
 
-Open **Settings → MCP** to create an access token. Set the client’s URL to your library’s HTTPS origin followed by `/mcp` and supply the token in its Bearer header. Lampbean authenticates each request and reads the issuing account’s library, notes and statistics. [Configuration example](https://github.com/ca-x/Lampbean/blob/v0.7.1/docs/mcp.md#connect-an-mcp-client)
+Open **Settings → MCP** to create an access token. Set the client’s URL to your library’s HTTPS origin followed by `/mcp` and supply the token in its Bearer header. Lampbean authenticates each request and reads the issuing account’s library, notes and statistics. [Configuration example](https://github.com/ca-x/Lampbean/blob/main/docs/mcp.md#connect-an-mcp-client)
 
 ## Connect a cloud shelf
 
@@ -48,6 +48,8 @@ The first account and invitation registration require a LazyCat gateway session.
 
 With LazyCat CLI 2.x, Docker and Buildx installed, create the `dist` directory and run `lzc-cli project release -o dist/lampbean.lpk`. The [runtime Dockerfile](runtime/Dockerfile) pins the upstream image digest.
 
-Pushing a `v<version>` tag builds a linux/amd64 LPK v2 and publishes a versioned asset to GitHub Releases. The workflow sends the verified Release URL and SHA-256 to the MiaoMiao community store and submits the same package with desktop and mobile screenshots to the official LazyCat store for review.
+GitHub Actions checks `ghcr.io/ca-x/lampbean` for stable `X.Y.Z` releases every six hours. Run it manually on `main` for an immediate check; select `dry_run` for a preview. An update keeps `package.yml` and the target-platform digest in `runtime/Dockerfile` in sync while preserving offline installation. A manual tag must match the package and embedded image versions on that commit.
+
+The workflow builds a linux/amd64 LPK v2 and publishes a versioned asset to GitHub Releases. The workflow sends the verified Release URL and SHA-256 to the MiaoMiao community store and submits the same package with desktop and mobile screenshots to the official LazyCat store for review.
 
 Set organization or repository Actions Secrets `LZC_API_TOKEN`, `APPSTORE_URL` and `APPSTORE_TOKEN`. Grouped community catalogs can also use `PRIVATE_STORE_GROUP_CODES`. [Release workflow](.github/workflows/lazycat.yml)

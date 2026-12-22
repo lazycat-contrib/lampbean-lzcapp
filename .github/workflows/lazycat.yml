@@ -2,7 +2,14 @@ name: Publish Lampbean for LazyCat
 on:
   push:
     tags: ["v*"]
+  schedule:
+    - cron: "23 */6 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check the selected image without building or publishing
+        type: boolean
+        default: false
 permissions:
   contents: write
   pull-requests: write
@@ -11,13 +18,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
     uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
     with:
       config: .github/lazycat-action.yml
       operation: auto
+      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
       toolchains: docker
       versioned-release-asset: true
-      keep-alive: false
+      keep-alive: true
     secrets:
       LZC_API_TOKEN: ${{ secrets.LZC_API_TOKEN }}
       APPSTORE_URL: ${{ secrets.APPSTORE_URL }}
